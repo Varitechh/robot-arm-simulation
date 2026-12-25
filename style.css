@@ -1,0 +1,78 @@
+:root {
+  --ink: #f1ede4;
+  --blue: #6ea8fe;
+  --orange: #ffae5c;
+  --track: rgb(208 222 246 / .3);
+  color-scheme: dark;
+  font: 600 17px/1.25 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .035em;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #05070d; color: var(--ink); }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; transition: opacity .22s; }
+#view.turning { cursor: grabbing; }
+#view.glass { cursor: move; }
+#view:focus-visible { outline: 2px solid var(--blue); outline-offset: -6px; }
+.loading #view, #view.cut { opacity: 0; }
+
+#panel {
+  position: fixed; left: max(28px, env(safe-area-inset-left)); top: 28px; width: 316px; padding: 20px 22px 22px;
+  background: rgb(18 34 66 / .74); border: 1.5px solid rgb(110 168 254 / .5); border-radius: 16px;
+  transition: opacity .3s;
+}
+.loading #panel { opacity: 0; pointer-events: none; }
+label { position: relative; display: block; }
+.joints label + label, .grip label + label { margin-top: 14px; }
+.grip { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(110 168 254 / .25); }
+output { float: right; font-variant-numeric: tabular-nums; }
+
+input[type=range] { --at: 50%; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 30px; margin: 0; background: none; cursor: pointer; touch-action: none; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, #8fc1ee var(--at), var(--track) var(--at)); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, #8fc1ee var(--at), var(--track) var(--at)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: var(--ink); }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ink); }
+input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 8px; }
+/* Mark at the force that just holds the glass. */
+.grip label:first-child::after { content: ""; position: absolute; bottom: 3px; left: calc(10px + (100% - 20px) * var(--needed, .41)); width: 2px; height: 24px; margin-left: -1px; border-radius: 1px; background: var(--orange); pointer-events: none; opacity: .9; }
+
+.switch { display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 15px; cursor: pointer; }
+.switch input { appearance: none; -webkit-appearance: none; flex: none; width: 36px; height: 20px; margin: 0; border-radius: 10px; background: var(--track); cursor: pointer; transition: background .15s; }
+.switch input::before { content: ""; display: block; width: 14px; height: 14px; margin: 3px; border-radius: 50%; background: var(--ink); transition: transform .15s; }
+.switch input:checked { background: #4f93f5; }
+.switch input:checked::before { transform: translateX(16px); }
+.switch input:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.buttons { display: flex; gap: 10px; margin-top: 18px; }
+button { font: inherit; letter-spacing: inherit; height: 44px; padding: 0 18px; border: 0; border-radius: 10px; cursor: pointer; color: var(--ink); background: rgb(208 222 246 / .14); }
+button:hover { background: rgb(208 222 246 / .24); }
+#grab { flex: 1; color: #1c1305; background: #e8b04a; }
+#grab:hover { background: #f3c164; }
+#grab:disabled { opacity: .45; cursor: default; }
+
+#caption, .problem { position: fixed; left: 28px; right: 28px; bottom: 30px; margin: 0; font-size: 23px; text-align: center; text-wrap: balance; text-shadow: 0 0 3px rgb(10 6 3 / .9), 0 1px 8px rgb(10 6 3 / .95), 0 0 22px rgb(10 6 3 / .8); pointer-events: none; }
+#caption { left: 372px; }
+#caption.bad { color: var(--orange); }
+.problem { bottom: 45%; }
+
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+  :root { font-size: 16px; }
+  #caption { left: 20px; right: 20px; font-size: 19px; top: calc(18px + env(safe-area-inset-top)); bottom: auto; }
+}
+@media (max-width: 760px) and (min-height: 521px) {
+  #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); border-width: 1.5px 0 0; border-radius: 16px 16px 0 0; }
+  .joints label, .grip label:first-child { display: grid; grid-template-columns: 82px 1fr 58px; align-items: center; }
+  .joints output, .grip output { order: 3; text-align: right; }
+  .joints label + label, .grip label + label { margin-top: 6px; }
+  .joints input[type=range], .grip input[type=range] { height: 36px; }
+  .grip { margin-top: 8px; padding-top: 8px; }
+  .grip label:first-child::after { bottom: 6px; left: calc(82px + 10px + (100% - 140px - 20px) * var(--needed, .41)); }
+  .buttons { margin-top: 10px; }
+}
+/* Phone held sideways: narrow panel on the left. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  #panel { top: 0; bottom: 0; left: 0; width: 270px; padding: 8px 16px 8px max(16px, env(safe-area-inset-left)); border-width: 0 1.5px 0 0; border-radius: 0 16px 16px 0; overflow-y: auto; font-size: 14px; }
+  .joints label + label, .grip label + label { margin-top: 2px; }
+  .grip, .buttons { margin-top: 6px; padding-top: 6px; }
+  #caption { left: 290px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Robot arm simulation</title>
+  <meta name="description" content="Move a small robot arm, let it find its own joint angles and see how hard it has to squeeze a glass of water.">
+  <meta name="theme-color" content="#0a0e18">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body class="loading">
+  <canvas id="view" tabindex="0" aria-label="Robot arm on a desk with a glass of water. Arrow keys turn the view, plus and minus zoom."></canvas>
+
+  <form id="panel" aria-label="Arm controls">
+    <div class="joints">
+      <label>base <output></output><input type="range" name="base" min="-170" max="170" step="1"></label>
+      <label>shoulder <output></output><input type="range" name="shoulder" min="0" max="120" step="1"></label>
+      <label>elbow <output></output><input type="range" name="elbow" min="0" max="150" step="1"></label>
+    </div>
+    <div class="grip">
+      <label>squeeze <output></output><input type="range" name="grip" min="0" max="12" step="0.1"></label>
+      <label class="switch"><input type="checkbox" name="feeling" role="switch"><span>squeeze harder if it slips</span></label>
+    </div>
+    <div class="buttons">
+      <button type="button" id="grab">grab</button>
+      <button type="button" id="reset">reset</button>
+    </div>
+  </form>
+
+  <p id="caption" role="status"></p>
+  <noscript><p class="problem">This simulation needs JavaScript.</p></noscript>
+</body>
+</html>
