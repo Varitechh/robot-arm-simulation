@@ -1,4 +1,4 @@
-// Robot arm math core: pure ES module, no dependencies. The video and the public simulation share this file.
+// Robot arm math core: pure ES module, no dependencies.
 //
 // Units: length cm, angle radians, time s, force N, slip mm.
 // Frame: y is up, the table is y = 0, the base axis goes through the origin.

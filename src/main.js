@@ -6,6 +6,7 @@ import { createCamera } from './camera.js';
 import { deskObjects } from './desk-objects.js';
 import { createGlass } from './glass-model.js';
 import { createOverlay } from './overlay.js';
+import { createQualityWatch } from './quality.js';
 import { LEVELS, createRenderer } from './renderer.js';
 import { NEEDED_GRIP, createSimulation } from './simulation.js';
 import { DESK, outlineDistance } from './world.js';
@@ -53,12 +54,12 @@ async function start() {
     view.setLevel(level); const plain = !LEVELS[view.level].water; if (plain === simple) return; simple = plain;
     if (glass) view.scene.remove(glass.object); glass = createGlass({ simpleWater: plain }); view.scene.add(glass.object); redraw = true;
   }
-  let redraw = true, slow = 0, seen = 0, grace = 12;
-  document.addEventListener('visibilitychange', () => (grace = 12)); // the first frame after a pause is always long
-  /** Lower the quality when moving pictures take too long. */
+  let redraw = true; const frames = createQualityWatch();
+  document.addEventListener('visibilitychange', () => frames.pause()); // the first frame after a pause is always long
+  /** Lower the quality when moving pictures take too long and lowering helps. */
   function watch(ms) {
-    if (asked !== null) return; if (grace > 0) { grace--; return; } seen++; slow += ms > 120 ? 8 : ms > 40 ? 3 : ms > 21 ? 1 : 0;
-    if (slow > 16 && view.level > 0) { quality(ms > 250 ? 0 : view.level - 1); view.prepare(eye.camera); grace = 8; seen = slow = 0; } else if (seen >= 40) seen = slow = 0;
+    if (asked !== null) return; const level = frames.frame(ms, view.level);
+    if (level !== view.level) { quality(level); view.prepare(eye.camera); }
   }
   function resize() {
     const w = innerWidth, h = innerHeight, p = panel.getBoundingClientRect(), below = p.width > w * 0.8;

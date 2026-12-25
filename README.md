@@ -31,7 +31,7 @@ The page is static and uses relative paths only, so any web host works too, also
 | File | What it does |
 | --- | --- |
 | `src/arm-core.js` | joint angles to hand position, position back to angles (the triangle), and the grip model |
-| `src/planner.js` | a way to the target that touches nothing |
+| `src/planner.js` | a way to the target that touches nothing if it can, or else gently nudges things aside, but never the glass |
 | `src/world.js` | joint limits, contact with the desk, things that get pushed |
 | `src/simulation.js` | puts it together: moving, grabbing, slipping, spilling |
 
