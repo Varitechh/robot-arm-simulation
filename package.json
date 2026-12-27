@@ -1,6 +1,7 @@
 {
   "name": "robot-arm-simulation",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "start": "node serve.mjs",
