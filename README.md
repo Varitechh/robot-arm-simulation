@@ -4,6 +4,8 @@ A small robot arm on a desk that you can move yourself. Turn its joints, or clic
 
 It is the simulation from my video about building a robot arm like Dum-E. I made it with Claude, which wrote the code.
 
+Try it in your browser: https://varitechh.github.io/robot-arm-simulation/
+
 ## Run it
 
 You need [Node.js](https://nodejs.org). There is nothing to install.
